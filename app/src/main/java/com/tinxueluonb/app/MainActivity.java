@@ -206,7 +206,7 @@ public class MainActivity extends Activity {
                 mediaPlayer.release();
                 mediaPlayer = null;
             }
-            int resId = getResources().getIdentifi
+            int resId = getResources().getIdentifier("bgm", "raw", getPackageName());
                             int resId = getResources().getIdentifier("bgm", "raw", getPackageName());
             if (resId != 0) {
                 mediaPlayer = MediaPlayer.create(this, resId);
