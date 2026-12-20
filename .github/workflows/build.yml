@@ -11,11 +11,13 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@v3
-      - uses: gradle/actions/setup-gradle@v3
         with:
-          gradle-version: '8.4'
+          # 关键：只请求 platform-tools，避开已被移除的 tools 包
+          packages: platform-tools
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
       - name: Build APK
-        run: gradle assembleDebug --no-daemon
+        run: ./gradlew assembleDebug --no-daemon
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
